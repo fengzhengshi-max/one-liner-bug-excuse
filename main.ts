@@ -7,6 +7,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const ENTRY =
   "It worked on my machine — the bug only exists in production, staging, QA, and every environment that isn't my laptop.";
 
+// Fail loudly instead of submitting an over-long entry: the gate rejects
+// anything outside 1–120 characters, so never write it silently.
+if (ENTRY.length < 1 || ENTRY.length > 120) {
+  throw new Error(`Entry is ${ENTRY.length} characters; the limit is 120.`);
+}
+
 // The entry is written exactly as given, with no added trailing newline,
 // so the file content matches the submitted text character for character.
 mkdirSync("/output", { recursive: true });
